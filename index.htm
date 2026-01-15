@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadə Balans Sistemi</title>
+</head>
+<body>
+    <h2>TASK 1</h2>
+    <h3>Sadə Balans Sistemi</h3>
+    <p>Balans: <span id="balans">500</span> AZN</p>
+    <input type="number" id="mebleg" placeholder="Məbləği daxil edin">
+    <button onclick="addMoney()"> Pul artır</button>
+    <button onclick="removeMoney()">Pul çıxar</button>
+    <p id="netice">Kifayət qədər məbləğ yoxdur</p>
+
+
+    <h2>TASK 2</h2>
+    <h3>Anbar Məhsul Yoxlama</h3>
+    <input type="number" id="mehsulId" placeholder="ID daxil edin">
+    <button onclick="yoxla()">Yoxla</button>
+    <p id="netice2">Belə məhsul yoxdur</p>
+
+    <script>
+        // TASK 1
+        let balans = 500;
+
+        function addMoney() {
+            const mebleg = document.getElementById('mebleg')
+            const netice = document.getElementById('netice')
+            
+            netice.innerHTML = !mebleg.value || mebleg.value <= 0 ? "Məbləğ daxil edin." :
+                "Pul əlavə edildi. Yeni balans: " + (balans += +mebleg.value) + " AZN"
+            
+            document.getElementById('balans').innerHTML = balans
+            mebleg.value = ''
+        }
+
+        function removeMoney() {
+            const mebleg = document.getElementById('mebleg')
+            const netice = document.getElementById('netice')
+            
+            netice.innerHTML = !mebleg.value || mebleg.value <= 0 ? "Məbləğ daxil edin." :
+                +mebleg.value > balans ? "Kifayət qədər məbləğ yoxdur." :
+                "Pul çıxarıldı. Yeni balans: " + (balans -= +mebleg.value) + " AZN"
+            
+            document.getElementById('balans').innerHTML = balans
+            mebleg.value = ''
+        }
+
+        // TASK 2
+        function yoxla() {
+            const mehsulId = document.getElementById('mehsulId')
+            const netice2 = document.getElementById('netice2')
+            
+            netice2.innerHTML = mehsulId.value == 1 ? "Bu ID-li məhsul var: Laptop" :
+                mehsulId.value == 2 ? "Bu ID-li məhsul var: Telefon" :
+                mehsulId.value == 3 ? "Bu ID-li məhsul var: Qulaqlıq" :
+                mehsulId.value == 4 ? "Bu ID-li məhsul var: Klaviatura" :
+                "Belə məhsul yoxdur"
+            
+            mehsulId.value = ''
+        }
+    </script>
+</body>
+</html>
